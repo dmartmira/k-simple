@@ -748,6 +748,16 @@ main .psa-fila{border-bottom-color:rgba(59,36,16,.15)!important;}
 main .psa-fila span:first-child{color:var(--c-txt)!important;opacity:.7;}
 
 footer.pie-barra label.tienda select,label.tienda select{border:0!important;border-bottom:0!important;}
+
+/* categoría abierta: caja fina en una sola fila */
+aside details.grupo[open]{display:flex!important;align-items:center;flex-wrap:wrap;gap:6px 20px;padding:8px 20px!important;}
+aside details.grupo[open]>summary{flex:0 0 auto;min-height:0!important;padding:6px 0!important;gap:12px;justify-content:flex-start!important;}
+aside details.grupo[open]>summary::before{display:inline-block!important;content:"←";font-weight:600;margin-right:2px;}
+aside details.grupo[open]>summary::after{display:none!important;content:none!important;}
+aside details.grupo[open] nav{flex:1 1 auto;min-height:0!important;padding:0!important;gap:8px!important;}
+aside details.grupo[open] nav button{padding:7px 14px!important;}
+aside h1{cursor:pointer;}
+aside h1:focus-visible{outline-offset:6px!important;}
 </style>
 <script>
 addEventListener("DOMContentLoaded",()=>{
@@ -773,6 +783,10 @@ addEventListener("DOMContentLoaded",()=>{
   const tl=aside.querySelector("label.tienda");
   [...tl.childNodes].forEach(n=>{if(n.nodeType===3)n.remove();});tl.querySelector("select").setAttribute("aria-label","Tienda");
   document.body.prepend(aside);
+  const home=()=>{aside.querySelectorAll("details.grupo[open]").forEach(d=>d.open=false);window.scrollTo({top:0,behavior:"smooth"});};
+  const hh=aside.querySelector("h1");hh.setAttribute("role","link");hh.setAttribute("tabindex","0");hh.setAttribute("title","Volver al inicio");
+  hh.addEventListener("click",home);hh.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();home();}});
+
   const cp=document.getElementById("copiar"),orig=cp.onclick,av=document.getElementById("aviso");let armado=false,tmr;
   cp.onclick=function(){
     const falt=[...new Set((document.getElementById("mensaje").value.match(/\[[^\]\n]+\]/g)||[]).map(x=>x.slice(1,-1)))];
