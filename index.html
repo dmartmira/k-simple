@@ -469,18 +469,6 @@
     --color-navy: var(--m-accent);
     color-scheme: light;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --m-bg: #111111; --m-side: #181818; --m-text: #f2f2f2; --m-muted: #9a9a9a;
-      --m-line: #2c2c2c; --m-hover: #242424; --m-accent: #f2f2f2; --m-on-accent: #111111;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --m-bg: #111111; --m-side: #181818; --m-text: #f2f2f2; --m-muted: #9a9a9a;
-    --m-line: #2c2c2c; --m-hover: #242424; --m-accent: #f2f2f2; --m-on-accent: #111111;
-    color-scheme: dark;
-  }
 
   body { background: var(--m-bg); color: var(--m-text); }
 
@@ -743,6 +731,21 @@ main .tarjeta textarea{color:var(--c-txt)!important;}
 main .tarjeta .boton.secundario{background:var(--c-bg)!important;color:var(--c-txt)!important;outline:0!important;}
 
 main .bento-head:hover,main .tarjeta:hover{background-image:var(--hov)!important;}
+
+/* solo tema claro; Caducidad PSA: rojo si caducada, verde si vigente */
+:root{color-scheme:light!important;}
+input[type=date]{color-scheme:light!important;}
+main .psa-caducidad{border:1px solid var(--c-line,#e5dccf)!important;border-left-width:6px!important;border-radius:0!important;background:#fff!important;color:var(--c-txt)!important;padding:14px 16px!important;}
+main .psa-caducidad span,main .psa-caducidad strong{color:inherit!important;opacity:1!important;visibility:visible!important;}
+main .psa-caducidad.caducado{background:#FBE9E7!important;border-color:#B3261E!important;color:#8C1D18!important;}
+main .psa-caducidad.ok{background:#E6F4EA!important;border-color:#1E7B3A!important;color:#14532A!important;}
+main .psa-caducidad.aviso-psa{background:#FFF1DD!important;border-color:#FF9808!important;color:#7A4300!important;}
+main .psa-estado{font-weight:600!important;}
+main #psaTarjeta.caducado ~ .psa-estado{color:#B3261E!important;}
+main #psaTarjeta.ok ~ .psa-estado{color:#1E7B3A!important;}
+main #psaTarjeta.aviso-psa ~ .psa-estado{color:#9A4F00!important;}
+main .psa-fila{border-bottom-color:rgba(59,36,16,.15)!important;}
+main .psa-fila span:first-child{color:var(--c-txt)!important;opacity:.7;}
 </style>
 <script>
 addEventListener("DOMContentLoaded",()=>{
