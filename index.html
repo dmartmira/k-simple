@@ -759,10 +759,106 @@ aside details.grupo[open] nav button{padding:7px 14px!important;}
 aside h1{cursor:pointer;}
 aside h1:focus-visible{outline-offset:6px!important;}
 </style>
+<style id="glass">
+/* ===== GLASSMORPHISM · misma paleta naranja ===== */
+html{background:#FBF1E7!important;}
+html body{background:transparent!important;isolation:isolate;}
+body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(36vmax 36vmax at 18% 22%,rgba(255,152,8,.62),transparent 70%),
+  radial-gradient(34vmax 34vmax at 84% 30%,rgba(224,172,128,.75),transparent 70%),
+  radial-gradient(40vmax 40vmax at 70% 86%,rgba(255,122,60,.45),transparent 70%),
+  radial-gradient(30vmax 30vmax at 16% 84%,rgba(255,205,110,.65),transparent 70%),
+  linear-gradient(160deg,#FFF8EF,#F8E8D8);}
+
+/* paneles de cristal */
+html body aside details.grupo,html body main>*{
+ background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.28))!important;
+ border:1px solid rgba(255,255,255,.75)!important;
+ border-radius:22px!important;
+ -webkit-backdrop-filter:blur(18px) saturate(160%)!important;backdrop-filter:blur(18px) saturate(160%)!important;
+ box-shadow:0 10px 34px rgba(120,62,10,.14),inset 0 1px 0 rgba(255,255,255,.7)!important;
+ transition:background .2s,transform .2s,box-shadow .2s;}
+html body aside details.grupo:not([open]):hover{
+ background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42))!important;
+ transform:translateY(-3px)!important;
+ box-shadow:0 18px 44px rgba(120,62,10,.2),inset 0 1px 0 rgba(255,255,255,.8)!important;}
+html body main>*:hover{background-image:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.28))!important;background-color:transparent!important;}
+html body aside details.grupo[open],html body main>.tarjeta{border-color:rgba(255,255,255,.75)!important;}
+html body main .bento-head{border-left:6px solid #FF9808!important;}
+
+/* campos, chips y botones */
+html body main input:not([type=checkbox]),html body main select,html body main textarea:not(#mensaje){
+ background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:12px!important;
+ box-shadow:inset 0 1px 3px rgba(120,62,10,.12)!important;}
+html body main input[type=checkbox]{border-radius:4px;}
+html body aside nav button{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:999px!important;}
+html body aside nav button:hover{background:rgba(255,255,255,.85)!important;}
+html body aside nav button.activo,html body aside details.grupo[open] nav button.activo{background:rgba(59,36,16,.86)!important;color:#F9F7F7!important;border-color:rgba(255,255,255,.35)!important;}
+html body main .boton{border-radius:999px!important;background:rgba(255,152,8,.9)!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 6px 16px rgba(255,152,8,.28),inset 0 1px 0 rgba(255,255,255,.45)!important;}
+html body main .boton:hover{background:#FF9808!important;}
+html body main .boton.secundario,html body main .tarjeta .boton.secundario{background:rgba(255,255,255,.6)!important;border-color:rgba(255,255,255,.95)!important;color:#3B2410!important;box-shadow:0 4px 12px rgba(120,62,10,.1)!important;}
+html body main .boton.secundario:hover{background:rgba(255,255,255,.9)!important;}
+html body main .psa-caducidad{border-radius:12px!important;}
+html body footer.pie-barra label.tienda select{background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:999px!important;padding:0 14px!important;height:34px!important;}
+
+@media (max-width:760px){html body aside details.grupo,html body main>*{border-radius:18px!important;}}
+/* sin soporte de desenfoque: paneles más opacos */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html body aside details.grupo,html body main>*{background:rgba(255,255,255,.88)!important;}}
+
+/* copiar mensaje y refrescar: botones circulares al pie del mensaje */
+html body main .tarjeta>#acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:16px 0 0!important;order:0!important;}
+html body main .boton.icono-accion{flex:0 0 48px;width:48px!important;height:48px;min-height:48px;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;}
+html body main .icono-accion svg{width:21px;height:21px;fill:none;stroke:#3B2410;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+html body main .boton.icono-accion.copiado{background:#E6F4EA!important;border-color:#1E7B3A!important;}
+html body main #acciones .aviso{flex:1 1 100%;text-align:center;}
+html body main #acciones .aviso:empty{display:none;}
+html body main #rechazo{grid-row:auto;}
+/* formulario integrado en el cuadro de la plantilla, campos en fila */
+html body main .bento-head #campos{flex:1 1 100%;width:100%;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))!important;gap:14px!important;margin:12px 0 0!important;padding:0!important;}
+html body main .bento-head #campos:empty{display:none!important;}
+html body main .bento-head #campos[style*="none"]{display:none!important;}
+@media (max-width:760px){html body main .bento-head{flex-wrap:nowrap!important;}html body main .bento-head #campos{flex:none!important;align-self:stretch;}}
+html body main .bento-head #campos label{min-width:0;margin:0;}
+html body main .bento-head #campos input:not([type=checkbox]),html body main .bento-head #campos select{width:100%!important;min-width:0;}
+html body main>.tarjeta{grid-column:1/-1!important;grid-row:auto!important;}
+html body main>#rechazo{grid-column:1/-1!important;grid-row:auto!important;}
+
+/* copiar asunto: botón circular con icono */
+html body main .tarjeta .asunto .boton.icono-copiar{flex:0 0 40px;width:40px!important;height:40px;min-height:40px;padding:0!important;margin-left:auto;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;}
+html body main .icono-copiar svg{width:18px;height:18px;fill:none;stroke:#3B2410;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+html body main .icono-copiar.copiado{background:#E6F4EA!important;border-color:#1E7B3A!important;}
+
+/* mismo diseño en Impresos, Caducidad PSA y texto de rechazo */
+html body main .bento-head #psaForm,html body main .bento-head #panelPdf{flex:1 1 100%;width:100%;margin:12px 0 0!important;padding:0!important;max-width:none;}
+body:has(#panelPsa[style*="none"]) main .bento-head #psaForm{display:none!important;}
+html body main #psaForm{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;}
+html body main #psaForm label{flex:0 1 260px;margin:0;}
+html body main #psaForm .psa-pista{flex:1 1 100%;margin:0;}
+html body main #psaForm .psa-pista:empty{display:none;}
+html body main .botones-icono{display:flex;gap:14px;}
+html body main #panelPdf .en-pdf{display:flex;flex-direction:column;align-items:flex-start;margin:0!important;}
+html body main #panelPdf .en-pdf .casillas{display:flex;flex-wrap:wrap;gap:10px 26px;}
+html body main #panelPdf .acciones{display:flex!important;flex-wrap:wrap;justify-content:center;gap:14px;margin:16px 0 0;}
+html body main #pdfAviso{flex:1 1 100%;text-align:center;}
+html body main #pdfAviso:empty{display:none;}
+html body main>#panelPsa{grid-column:1/-1!important;max-width:none;}
+html body main>#panelPsa:has(#psaResultado:not([style*="block"])){display:none!important;}
+html body main #psaResultado{margin:0;}
+html body main .tarjeta>#rechazo{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin:16px 0 0!important;padding:16px 0 0!important;border-top:1px solid rgba(59,36,16,.18);}
+html body main .tarjeta>#rechazo[style*="none"]{display:none!important;}
+html body main .tarjeta>#rechazo .copiar-rechazo{display:contents;}
+@media (max-width:760px){html body main .bento-head #psaForm,html body main .bento-head #panelPdf{flex:none;align-self:stretch;}
+ html body main #psaForm label{flex:1 1 100%;}
+ html body main #psaForm .botones-icono{margin:0 auto;}}
+</style>
+
 <script>
 addEventListener("DOMContentLoaded",()=>{
   const h=document.getElementById("titulo"),d=document.getElementById("descripcion"),w=document.createElement("div");
   w.className="bento-head";h.before(w);w.append(h,d);
+  w.append(...["campos","psaForm","panelPdf"].map(id => document.getElementById(id))); // formularios dentro del cuadro de la plantilla
   const aside=document.querySelector("aside"),plant=aside.querySelector("details.grupo");
   const ico={
     Clientes:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
@@ -839,17 +935,20 @@ addEventListener("DOMContentLoaded",()=>{
   <h2 id="titulo"></h2>
   <p class="descripcion" id="descripcion"></p>
 
-  <section id="panelPsa">
+  <div id="psaForm">
     <label>Número (9D)
       <span class="psa-entrada">
         <input type="text" id="psaCodigo" maxlength="4" placeholder="0000" inputmode="numeric" autocomplete="off">
       </span>
     </label>
-    <div class="psa-pista" id="psaPista"></div>
-    <div class="acciones">
-      <button class="boton" id="psaCalcular">Calcular</button>
-      <button class="boton secundario" id="psaNueva">Nueva consulta</button>
+    <div class="botones-icono">
+      <button class="boton icono-accion" id="psaCalcular" type="button" aria-label="Calcular" title="Calcular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="boton secundario icono-accion" id="psaNueva" type="button" aria-label="Nueva consulta" title="Nueva consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-.6 4"/><path d="M20 4v7h-7"/></svg></button>
     </div>
+    <div class="psa-pista" id="psaPista"></div>
+  </div>
+
+  <section id="panelPsa">
     <div id="psaResultado">
       <div class="psa-fila"><span>Año de producción</span><span id="psaAnio"></span></div>
       <div class="psa-fila"><span>Semana de producción</span><span id="psaSemana"></span></div>
@@ -863,22 +962,22 @@ addEventListener("DOMContentLoaded",()=>{
 
   <section id="panelPdf" style="display:none">
     <div class="acciones">
-      <button class="boton" id="pdfGenerar">Generar PDF</button>
+      <button class="boton icono-accion" id="pdfGenerar" type="button" aria-label="Generar PDF" title="Generar PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button>
       <span class="aviso" id="pdfAviso"></span>
     </div>
   </section>
 
   <div class="tarjeta">
-    <div class="asunto"><span>Asunto:</span> <strong id="asunto"></strong><button class="boton secundario" id="copiarAsunto" type="button">Copiar asunto</button></div>
+    <div class="asunto"><span>Asunto:</span> <strong id="asunto"></strong><button class="boton secundario icono-copiar" id="copiarAsunto" type="button" aria-label="Copiar asunto" title="Copiar asunto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button></div>
     <textarea id="mensaje" readonly></textarea>
-  </div>
-
   <div class="acciones" id="acciones">
-    <button class="boton" id="copiar">Copiar mensaje</button>
-    <button class="boton secundario" id="refrescar">Refrescar</button>
+    <button class="boton icono-accion" id="copiar" type="button" aria-label="Copiar mensaje" title="Copiar mensaje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg></button>
+    <button class="boton secundario icono-accion" id="refrescar" type="button" aria-label="Refrescar" title="Refrescar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-.6 4"/><path d="M20 4v7h-7"/></svg></button>
     <span class="aviso" id="aviso"></span>
   </div>
   <div class="rechazo" id="rechazo" style="display:none"></div>
+  </div>
+
 </main>
 
 <script>/* pdf-lib 1.17.1 (MIT) incrustada para uso sin conexión */
@@ -1218,9 +1317,15 @@ El equipo de ${d.tienda}`,
     sel.value = elegido;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "boton secundario";
-    btn.textContent = "Copiar texto de rechazo";
-    btn.onclick = () => copiar(r.textos[sel.value]);
+    btn.className = "boton secundario icono-accion";
+    btn.title = "Copiar texto de rechazo";
+    btn.setAttribute("aria-label", btn.title);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+    btn.onclick = async () => {
+      await copiar(r.textos[sel.value]);
+      btn.classList.add("copiado");
+      setTimeout(() => btn.classList.remove("copiado"), 1200);
+    };
     label.appendChild(sel);
     wrap.append(label, btn);
     return wrap;
@@ -1439,9 +1544,16 @@ El equipo de ${d.tienda}`,
   $("copiar").onclick = async () => {
     await copiar($("mensaje").value);
     refrescarActual();
+    $("copiar").classList.add("copiado");
+    setTimeout(() => $("copiar").classList.remove("copiado"), 1200);
   };
   $("refrescar").onclick = refrescarActual;
-  $("copiarAsunto").onclick = () => copiar($("asunto").textContent);
+  $("copiarAsunto").onclick = async () => {
+    await copiar($("asunto").textContent);
+    const b = $("copiarAsunto");
+    b.classList.add("copiado");
+    setTimeout(() => b.classList.remove("copiado"), 1200);
+  };
 
   // ===== Caducidad PSA =====
   // Caducidad PSA a partir del número 9D (AASS: año y semana de producción) + 18 meses.
